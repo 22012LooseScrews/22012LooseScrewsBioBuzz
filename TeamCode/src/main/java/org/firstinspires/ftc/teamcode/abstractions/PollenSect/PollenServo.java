@@ -12,7 +12,7 @@ public class PollenServo {
         pollenServo.setDirection(Servo.Direction.FORWARD);
     }
     public void pollenServo_down() {
-        pollenServo.setPosition(0.55);
+        pollenServo.setPosition(0.7);
     }
     public void pollenServo_up() {
         pollenServo.setPosition(0.8);

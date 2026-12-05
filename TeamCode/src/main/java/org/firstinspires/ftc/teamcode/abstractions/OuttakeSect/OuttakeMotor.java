@@ -9,28 +9,30 @@ public class OuttakeMotor {
     private DcMotorEx outtakeMotor;
     private DcMotorEx outtakeMotor2;
 //    private final double auto_close_rpm = 1575;
-    private final double close_rpm = 1720;
-    private final double far_rpm = 2000;
+    private final double close_rpm = 1500;
+    private final double far_rpm = 1600;
 
     public OuttakeMotor(OpMode opMode) {
-        outtakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "outtakeMotor");
-        outtakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        outtakeMotor = opMode.hardwareMap.get(DcMotorEx.class,
+                "outtakeMotor");
+        outtakeMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         outtakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         outtakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         outtakeMotor.setVelocityPIDFCoefficients(
                 70,
                 0,
                 0,
-                11.0
+                11
         );
         outtakeMotor2 = opMode.hardwareMap.get(DcMotorEx.class, "outtakeMotor2");
         outtakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        outtakeMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
         outtakeMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         outtakeMotor2.setVelocityPIDFCoefficients(
                 70,
                 0,
                 0,
-                11.0
+                11
         );
     }
 
@@ -48,11 +50,11 @@ public class OuttakeMotor {
                 200,
                 0,
                 0,
-                14.8
+                13.5
         );
 //        outtakeMotor.setVelocity(-close_rpm);
-        outtakeMotor.setVelocity(close_rpm);
-        outtakeMotor2.setVelocity(close_rpm);
+        outtakeMotor.setVelocity(120);
+        outtakeMotor2.setVelocity(120);
     }
     public void outtake_far() {
          outtakeMotor.setVelocityPIDFCoefficients(
@@ -62,15 +64,15 @@ public class OuttakeMotor {
                 13.5
         );
 //        outtakeMotor.setVelocity(-far_rpm);
-        outtakeMotor.setVelocity(far_rpm);
-        outtakeMotor2.setVelocity(far_rpm);
+        outtakeMotor.setVelocity(130);
+        outtakeMotor2.setVelocity(130);
     }
     public void outtake_stop() {
         outtakeMotor.setVelocity(0);
         outtakeMotor2.setVelocity(0);
     }
-    public double getVel(){
-        return (outtakeMotor.getVelocity()+outtakeMotor2.getVelocity())/2;
+    public String getVel(){
+        return (outtakeMotor.getVelocity()+" "+outtakeMotor2.getVelocity());
     }
     public void outtake_spec(float x) {
         outtakeMotor.setPower(x);

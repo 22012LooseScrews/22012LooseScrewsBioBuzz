@@ -42,21 +42,21 @@ public class Constants {
         c.leftEncoderName.set("lf");
         c.rightEncoderName.set("rr");
         c.strafeEncoderName.set("lr");
-        c.leftPodY.set(7.728084989112838);
-        c.rightPodY.set(-6.342893654284258);
-        c.strafePodX.set(-6.115732862126202);
-        c.forwardTicksToInches.set(0.0019875968095058975);
-        c.strafeTicksToInches.set(0.001987464690747482);
-        c.turnTicksToRadians.set(0.0021080705998447564);
+        c.leftPodY.set(4.703921618311107);
+        c.rightPodY.set(-5.80302194801333);
+        c.strafePodX.set(-7.052472655423555);
+        c.forwardTicksToInches.set(0.0019878673122340506);
+        c.strafeTicksToInches.set(0.0020470829068577278);
+        c.turnTicksToRadians.set(0.002183609745618814);
         c.leftEncoderDirection.set(Encoder.FORWARD);
         c.rightEncoderDirection.set(Encoder.REVERSE);
-        c.strafeEncoderDirection.set(Encoder.FORWARD);
+        c.strafeEncoderDirection.set(Encoder.REVERSE);
     });
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.5168525231401863);
                 Controller secondaryTranslationalForward = Controller.proportional(0.19096319674652792);
-                    Controller primaryTranslationalLateral = Controller.proportional(0.33720851767);
+                Controller primaryTranslationalLateral = Controller.proportional(0.33720851767);
                 Controller secondaryTranslationalLateral = Controller.proportional(0.30932617665);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));

@@ -28,7 +28,6 @@ public class BlueMostWorkAuto extends LinearOpMode {
     OuttakeMotor outtakeMotor = new OuttakeMotor(this);
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-
     private final Pose start = poseFactory.of(79, 8, 90);
     private final Pose rotate = poseFactory.of(83.3527, 128.5123, 270);
     private final Pose rotate_control = poseFactory.of(80.0587, 78.994, 0);

@@ -10,10 +10,10 @@ public class HoodServo {
         hoodServo.setDirection(Servo.Direction.FORWARD);
     }
     public void hoodServo_up() {
-        hoodServo.setPosition(1);
+        hoodServo.setPosition(0.8);
     }
     public void hoodServo_down() {
-        hoodServo.setPosition(0.61);
+        hoodServo.setPosition(0.77);
     }
     public void hoodServo_zero() {
         hoodServo.setPosition(0);

@@ -17,44 +17,66 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.HoodServo;
 import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.IntakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.OuttakeSect.OuttakeMotor;
+import org.firstinspires.ftc.teamcode.abstractions.PollenSect.PollenServo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous
 public class RedBottomBasicAuto extends LinearOpMode {
+    IntakeMotor intake_motor;
+    OuttakeMotor outtake_motor;
+    PollenServo pollen_servo;
+    HoodServo hood_servo;
     IntakeMotor intakeMotor = new IntakeMotor(this);
     OuttakeMotor outtakeMotor = new OuttakeMotor(this);
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose balls = poseFactory.of(23.2, 8.1, 180);
+    private final Pose start = poseFactory.of(53.5, 8.2, 90);
+    private final Pose balls = poseFactory.of(23.2, 7, 180);
     private final Pose balls_control = poseFactory.of(62.0674, 19.9378, 0);
-    private final Pose intake1_start = poseFactory.of(23.2, 8.1, 180);
-    private final Pose intake1 = poseFactory.of(8.6, 8.1, 180);
-    private final Pose shoot1_start = poseFactory.of(8.6, 8.1, 180);
+    private final Pose intake1_start = poseFactory.of(23.2, 7, 180);
+    private final Pose intake1 = poseFactory.of(8.6, 7, 180);
+    private final Pose shoot1_start = poseFactory.of(8.6, 7, 180);
     private final Pose shoot1 = poseFactory.of(32.4, 128, 305);
     private final Pose shoot1_control1 = poseFactory.of(41.8333, 32.7288, 0);
     private final Pose shoot1_control2 = poseFactory.of(19.0104, 108.5285, 0);
     private final Pose park_start = poseFactory.of(32.4, 128, 305);
     private final Pose park = poseFactory.of(11.592, 120.375, 300);
 
-    Command auto = sequential(
-            instant(() -> outtakeMotor.outtake_close()),
-            waitMs(2500),
-            instant(() -> outtakeMotor.outtake_stop()),
-            follow(follower, balls()),
-            parallel(
-                follow(follower, intake1()),
-                instant(() -> intakeMotor.intake_intake())
-            ),
-            instant(() -> intakeMotor.intake_stop()),
-            follow(follower, shoot1()),
-            instant(() -> outtakeMotor.outtake_close()),
-            waitMs(2500),
-            instant(() -> outtakeMotor.outtake_stop()),
-            follow(follower, park())
-    );
+    public Command shootfar() {
+        return sequential(
+//                instant(() -> hood_servo.hoodServo_up()),
+                instant(() -> outtake_motor.outtake_far()),
+                instant(() -> pollen_servo.pollenServo_up()),
+                waitMs(2500),
+                instant(() -> intake_motor.intake_intake()),
+                waitMs(2000),
+                instant(() -> outtake_motor.outtake_stop())
+        );
+    }
 
+    public Command autoRoutine() {
+        return sequential(
+                //shoot1
+                shootfar(),
+                follow(follower, balls()),
+                instant(() -> pollen_servo.pollenServo_down()),
+
+
+                //intake1
+                instant(() -> intake_motor.intake_intake()),
+                follow(follower, intake1()),
+
+
+                //shoot2
+//                instant(() -> hood_servo.hoodServo_up()),
+                follow(follower, shoot1()),
+                shootfar(),
+                follow(follower, park())
+
+
+        );}
     @Override
     public void runOpMode() throws InterruptedException{
         Scheduler.reset();
@@ -63,7 +85,7 @@ public class RedBottomBasicAuto extends LinearOpMode {
         follower.update();
 
         waitForStart();
-        schedule(auto);
+        schedule(autoRoutine());
 
         while(opModeIsActive()){
             follower.update();
