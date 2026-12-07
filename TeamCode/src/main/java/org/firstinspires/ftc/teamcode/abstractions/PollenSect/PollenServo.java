@@ -15,7 +15,7 @@ public class PollenServo {
         pollenServo.setPosition(0.7);
     }
     public void pollenServo_up() {
-        pollenServo.setPosition(0.8);
+        pollenServo.setPosition(0.4);
     }
     public void pollenServo_zero() {
         pollenServo.setPosition(0);

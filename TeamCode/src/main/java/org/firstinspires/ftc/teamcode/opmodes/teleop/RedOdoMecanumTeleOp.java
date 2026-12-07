@@ -43,8 +43,10 @@ public class RedOdoMecanumTeleOp extends OpMode {
         rr = hardwareMap.get(DcMotor.class, "rr");
         lr = hardwareMap.get(DcMotor.class, "lr");
 
-        rf.setDirection(DcMotorSimple.Direction.REVERSE);
-        rr.setDirection(DcMotorSimple.Direction.REVERSE);
+        lf.setDirection(DcMotorSimple.Direction.FORWARD);
+        lr.setDirection(DcMotorSimple.Direction.FORWARD);
+        rf.setDirection(DcMotorSimple.Direction.FORWARD);
+        rr.setDirection(DcMotorSimple.Direction.FORWARD);
 
         rf.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         lf.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -203,7 +205,7 @@ public class RedOdoMecanumTeleOp extends OpMode {
         telemetry.addData("Hood: ", hoodservoup);
         telemetry.addData("Outtake Velocity: ", outtake_motor.getVel());
         telemetry.addData("Pose",currentPose);
-
+        telemetry.addData("gello",8);
         panelsTelemetry.addData("Servo: ", pservoup);
         panelsTelemetry.addData("Hood", hoodservoup);
         panelsTelemetry.addData("Outtake1velocity: ", outtake_motor.getVel());

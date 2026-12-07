@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.HoodServo;
 import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.IntakeMotor;
 
 
@@ -15,12 +16,13 @@ public class OuttakeTuningTeleOp extends OpMode {
     public DcMotorEx outtakeMotor;
     public DcMotorEx outtakeMotor2;
     IntakeMotor intakeMotor;
+    HoodServo hood_servo;
     private double close_rpm = 1600;
     private double far_rpm = 1750;
     double F = 0;
     double P = 0;
-    double current_target_velocity = 1700;
-    double[] step_sizes = {10.0, 1.0, 0.1, 0.001, 0.0001};
+    double current_target_velocity = 2100;
+    double[] step_sizes = {100.0,10.0, 1.0, 0.1, 0.001, 0.0001};
     int step_index = 0;
     @Override
     public void init() {
@@ -35,6 +37,7 @@ public class OuttakeTuningTeleOp extends OpMode {
         outtakeMotor2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         intakeMotor = new IntakeMotor(this);
+        hood_servo = new HoodServo(this);
     }
     @Override
     public void loop() {
@@ -80,7 +83,7 @@ public class OuttakeTuningTeleOp extends OpMode {
         outtakeMotor2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
 
-        outtakeMotor.setVelocity(current_target_velocity);
+        outtakeMotor.setVelocity(current_target_velocity*1.75);
         outtakeMotor2.setVelocity(current_target_velocity);
 
 
@@ -89,7 +92,8 @@ public class OuttakeTuningTeleOp extends OpMode {
         double error = current_target_velocity - current_velocity;
 
         telemetry.addData("Target Velocity", current_target_velocity);
-        telemetry.addData("Current Velocity", "%.2f", current_velocity);
+        telemetry.addData("Current Velocity motor 1", "%.2f", current_velocity);
+        telemetry.addData("Current Velocity motor 2", "%.2f", current_velocity2);
         telemetry.addData("Error", "%.2f", error);
         telemetry.addData("Tuning P", "%.4f (D-Pad U/D", P);
         telemetry.addData("Tuning F", "%.4f(D-Pad L/R", F);

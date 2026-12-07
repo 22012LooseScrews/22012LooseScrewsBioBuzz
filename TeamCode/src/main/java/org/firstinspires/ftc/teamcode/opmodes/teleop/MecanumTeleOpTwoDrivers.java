@@ -36,8 +36,8 @@ public class MecanumTeleOpTwoDrivers extends OpMode {
         rr = hardwareMap.get(DcMotor.class, "rr");
         lr = hardwareMap.get(DcMotor.class, "lr");
 
-        rf.setDirection(DcMotorSimple.Direction.REVERSE);
-        rr.setDirection(DcMotorSimple.Direction.REVERSE);
+        lf.setDirection(DcMotorSimple.Direction.REVERSE);
+        lr.setDirection(DcMotorSimple.Direction.REVERSE);
 
         rf.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         lf.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
