@@ -17,19 +17,19 @@ public class OuttakeTuningTeleOp extends OpMode {
     public DcMotorEx outtakeMotor2;
     IntakeMotor intakeMotor;
     HoodServo hood_servo;
-    private double close_rpm = 1600;
+    private double close_rpm = 2400;
     private double far_rpm = 1750;
     double F = 0;
     double P = 0;
-    double current_target_velocity = 2100;
-    double[] step_sizes = {100.0,10.0, 1.0, 0.1, 0.001, 0.0001};
+    double current_target_velocity = 2300;
+    double[] step_sizes = {10.0, 1.0, 0.1, 0.001, 0.0001};
     int step_index = 0;
     @Override
     public void init() {
         outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
         outtakeMotor2 = hardwareMap.get(DcMotorEx.class, "outtakeMotor2");
         outtakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        outtakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        outtakeMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         outtakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);

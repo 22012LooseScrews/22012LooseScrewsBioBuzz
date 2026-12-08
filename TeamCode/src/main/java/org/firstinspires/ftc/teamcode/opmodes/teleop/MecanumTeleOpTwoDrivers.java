@@ -209,6 +209,7 @@ public class MecanumTeleOpTwoDrivers extends OpMode {
         telemetry.addData("Outtake Velocity: ", outtake_motor.getVel());
         panelsTelemetry.addData("Servo: ", pservoup);
         panelsTelemetry.addData("Hood", hoodservoup);
+
         panelsTelemetry.addData("Outtake1velocity: ", outtake_motor.getVel());
         panelsTelemetry.update();
         telemetry.update();

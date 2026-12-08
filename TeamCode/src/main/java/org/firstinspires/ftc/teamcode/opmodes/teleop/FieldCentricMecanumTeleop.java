@@ -58,10 +58,14 @@ public class FieldCentricMecanumTeleop extends LinearOpMode {
 
         if (isStopRequested()) return;
 
+
+
+
+
         while (opModeIsActive()) {
-            double y = -gamepad1.left_stick_y;
-            double x = gamepad1.left_stick_x;
-            double rx = gamepad1.right_stick_x;
+            double y = gamepad1.left_stick_y;
+            double x = -gamepad1.left_stick_x;
+            double rx = -gamepad1.right_stick_x;
 
             if (gamepad1.options) {
                 imu.resetYaw();

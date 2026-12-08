@@ -36,7 +36,7 @@ public class Red2Tilt extends LinearOpMode {
     LimelightServo limelight_servo;
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose start = poseFactory.of(38.4022, 10.0164, 90);
+    private final Pose start = poseFactory.of(38.4022, 7.01164, 90);
     private final Pose path1 = poseFactory.of(29.3181, 22.3569, 42.5);
     private final Pose point2Start = poseFactory.of(29.3181, 22.3569, 42.5);
     private final Pose point2 = poseFactory.of(17.6069, 50.8038, 180);
