@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.IntakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.OuttakeSect.OuttakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.PollenSect.PollenServo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-@Autonomous
+
 public class RedBottomBasicAuto extends LinearOpMode {
     IntakeMotor intake_motor;
     OuttakeMotor outtake_motor;

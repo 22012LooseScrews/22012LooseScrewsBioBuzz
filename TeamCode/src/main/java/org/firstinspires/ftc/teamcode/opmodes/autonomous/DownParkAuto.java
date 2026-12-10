@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.IntakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.OuttakeSect.OuttakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.PollenSect.PollenServo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-@Autonomous
+
 public class DownParkAuto extends LinearOpMode {
     OuttakeMotor outtake_motor;
     IntakeMotor intake_motor;

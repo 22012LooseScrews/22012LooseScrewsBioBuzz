@@ -7,13 +7,14 @@ public class HoodServo {
     private Servo hoodServo;
     public HoodServo(OpMode opMode){
         hoodServo = opMode.hardwareMap.get(Servo.class, "hoodServo");
+
         hoodServo.setDirection(Servo.Direction.FORWARD);
     }
     public void hoodServo_up() {
         hoodServo.setPosition(0.15);
     }
     public void hoodServo_down() {
-        hoodServo.setPosition(0.51);
+        hoodServo.setPosition(0.52);
     }
     public void hoodServo_zero() {
         hoodServo.setPosition(0);

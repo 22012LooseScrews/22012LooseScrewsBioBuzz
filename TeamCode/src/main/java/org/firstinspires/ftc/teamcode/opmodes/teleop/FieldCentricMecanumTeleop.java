@@ -19,6 +19,7 @@ import org.firstinspires.ftc.teamcode.abstractions.PollenSect.PollenServo;
 public class FieldCentricMecanumTeleop extends LinearOpMode {
     IntakeMotor intake_motor;
     OuttakeMotor outtake_motor;
+
     PollenServo pollen_servo;
     HoodServo hood_servo;
     LimelightServo limelight_servo;
@@ -57,9 +58,6 @@ public class FieldCentricMecanumTeleop extends LinearOpMode {
         waitForStart();
 
         if (isStopRequested()) return;
-
-
-
 
 
         while (opModeIsActive()) {

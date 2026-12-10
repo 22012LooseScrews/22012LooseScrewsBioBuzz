@@ -26,26 +26,29 @@ public class OuttakeMotor {
 
     }
 
+
     public void outtake_close() {
         outtakeMotor.setVelocityPIDFCoefficients(
-                6.1,
+                6.6,
                 0,
                 0,
-                6.0
+                8.2
         );
 //        outtakeMotor.setVelocity(-close_rpm);
-        outtakeMotor.setVelocity(4025);
-        outtakeMotor2.setVelocity(2300);
+        outtakeMotor.setVelocity(2400);
+        outtakeMotor2.setVelocity(1200);
     }
     public void outtake_far() {
          outtakeMotor.setVelocityPIDFCoefficients(
-                20,
+                50,
                 0,
                 0,
-                13.5
+
+
+                8.35
         );
 //        outtakeMotor.setVelocity(-far_rpm);
-        outtakeMotor.setVelocity(1300);
+        outtakeMotor.setVelocity(1600);
         outtakeMotor2.setVelocity(1300);
     }
     public void outtake_stop() {

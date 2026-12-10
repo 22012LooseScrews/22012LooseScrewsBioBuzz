@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.IntakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.OuttakeSect.OuttakeMotor;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous
+
 public class BlueMostWorkAuto extends LinearOpMode {
     IntakeMotor intakeMotor = new IntakeMotor(this);
     OuttakeMotor outtakeMotor = new OuttakeMotor(this);

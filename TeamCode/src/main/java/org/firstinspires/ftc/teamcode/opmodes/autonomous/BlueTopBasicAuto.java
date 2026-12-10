@@ -20,7 +20,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.IntakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.OuttakeSect.OuttakeMotor;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-@Autonomous
+
 public class BlueTopBasicAuto extends LinearOpMode {
     IntakeMotor intakeMotor = new IntakeMotor(this);
     OuttakeMotor outtakeMotor = new OuttakeMotor(this);
