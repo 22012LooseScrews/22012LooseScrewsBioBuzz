@@ -43,8 +43,8 @@ public class M2TwoShootPark extends LinearOpMode {
     private final Pose point2Start = poseFactory.of(56.85, 12.66, 90);
     private final Pose point2 = poseFactory.of(20.1006, 46.7883, 180);
     private final Pose point3Start = poseFactory.of(20.1006, 46.7883, 180);
-    private final Pose point3 = poseFactory.of(13.50, 46.79, 180);
-    private final Pose point4Start = poseFactory.of(13.50, 46.79, 180);
+    private final Pose point3 = poseFactory.of(12.0, 46.79, 180);
+    private final Pose point4Start = poseFactory.of(12.0, 46.79, 180);
     private final Pose point4 = poseFactory.of(24.1682, 46.79, 180);
     private final Pose point5Start = poseFactory.of(24.1682, 46.79, 180);
     private final Pose point5 = poseFactory.of(18.7234, 46.79, 180);
@@ -52,7 +52,7 @@ public class M2TwoShootPark extends LinearOpMode {
     private final Pose point6 = poseFactory.of(30.8958, 130.0977, 305);
     private final Pose parkl = poseFactory.of(13, 98, 0);
     private final Pose point7Start = poseFactory.of(30.8958, 130.0977, 305);
-    private final Pose point7 = poseFactory.of(23, 48, 0);
+    private final Pose point7 = poseFactory.of(18, 48, 0);
     private final Pose point8Start = poseFactory.of(46.71, 123.1275, 90);
     private final Pose point8 = poseFactory.of(46.71, 129.1539, 90);
     private final Pose point9 = poseFactory.of(46.709, 122.4474, 89.9919);
@@ -116,9 +116,9 @@ public class M2TwoShootPark extends LinearOpMode {
                 follow(follower, path5()),
                 follow(follower, path6()),
                 shootfar(),
-                follow(follower, path7())
+                follow(follower, path7()),
 
-//                follow(follower, path8()),
+                follow(follower, path8())
 //
 //                follow(follower, path9()),
 //                follow(follower, path10()),

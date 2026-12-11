@@ -24,8 +24,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class BlueTopBasicAuto extends LinearOpMode {
     IntakeMotor intakeMotor = new IntakeMotor(this);
     OuttakeMotor outtakeMotor = new OuttakeMotor(this);
-    private Follower follower;
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private Follower follower;    private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose start = poseFactory.of(85.5, 133.5, 270);
     private final Pose balls = poseFactory.of(118.3, 133.4, 0);
     private final Pose balls_control = poseFactory.of(79.4326, 121.5622, 0);
