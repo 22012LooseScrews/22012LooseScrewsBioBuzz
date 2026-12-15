@@ -35,6 +35,7 @@ public class RedOdoMecanumTeleOp extends OpMode {
     private static final double max_speed = 1.0;
     private Follower follower;
     boolean pservoup = false;
+    Pose repose;
     boolean hoodservoup = false;
     @Override
     public void init() {
@@ -60,8 +61,16 @@ public class RedOdoMecanumTeleOp extends OpMode {
         limelight_servo = new LimelightServo(this);
 
         panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+
         follower = Constants.create(hardwareMap);
-        follower.setPose(OpModeStorage.autonomousEndPose);
+        Pose autoPose = OpModeStorage.autonomousEndPose;
+
+        follower.setPose(autoPose);
+
+        telemetry.addData("Auto X", autoPose.x());
+        telemetry.addData("Auto Y", autoPose.y());
+        telemetry.addData("Auto Heading", autoPose.heading());
+        telemetry.update();
 
 //        limelight = hardwareMap.get(Limelight3A.class, "limelight");
 //        limelight.pipelineSwitch(0);
@@ -120,6 +129,10 @@ public class RedOdoMecanumTeleOp extends OpMode {
         if (gamepad1.left_trigger > 0.1) {
             outtake_motor.outtake_close();
             Pose pose = follower.pose();
+        if (gamepad1.circle) {
+            repose = new Pose(6.5,135.25,0);
+            currentPose = repose;
+        }
 
 
 //            double targetY = pose.y() > 70 ? 86 : 56;

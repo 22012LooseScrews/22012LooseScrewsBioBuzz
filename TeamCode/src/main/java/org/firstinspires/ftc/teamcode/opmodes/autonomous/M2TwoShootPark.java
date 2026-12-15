@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.abstractions.IntakeSect.HoodServo;
 import org.firstinspires.ftc.teamcode.abstractions.OuttakeSect.OuttakeMotor;
 import org.firstinspires.ftc.teamcode.abstractions.LimelightSect.LimelightServo;
 import org.firstinspires.ftc.teamcode.abstractions.PollenSect.PollenServo;
+import org.firstinspires.ftc.teamcode.abstractions.OpModeStorage;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -35,8 +36,10 @@ public class M2TwoShootPark extends LinearOpMode {
     HoodServo hood_servo;
     LimelightServo limelight_servo;
     private Follower follower;
+    private OpModeStorage opModeStorage;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
+    public Pose hi;
 
     private final Pose start = poseFactory.of(53, 8.8422, 90);
     private final Pose path1 = poseFactory.of(56.85, 12.66, 90);
@@ -127,12 +130,11 @@ public class M2TwoShootPark extends LinearOpMode {
         );
     }
 
+
     @Override
     public void runOpMode() {
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
+
         rf = hardwareMap.get(DcMotor.class, "rf");
         lf = hardwareMap.get(DcMotor.class, "lf");
         rr = hardwareMap.get(DcMotor.class, "rr");
@@ -151,10 +153,12 @@ public class M2TwoShootPark extends LinearOpMode {
         pollen_servo = new PollenServo(this);
         hood_servo = new HoodServo(this);
         limelight_servo = new LimelightServo(this);
-        Scheduler.reset();
+
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+        opModeStorage = new OpModeStorage(follower);
+
         waitForStart();
         schedule(autoRoutine());
 
@@ -165,6 +169,7 @@ public class M2TwoShootPark extends LinearOpMode {
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
+            telemetry.addData("Saved Auto Pose", OpModeStorage.autonomousEndPose);
 
             if (follower.currentPath() != null) {
                 telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
@@ -172,8 +177,11 @@ public class M2TwoShootPark extends LinearOpMode {
             }
 
             telemetry.update();
+            opModeStorage.sendPose();
         }
+        opModeStorage.sendPose();
     }
+
 
     public Path path1() {
         return Paths.line(start, path1).linear(start, path1);
