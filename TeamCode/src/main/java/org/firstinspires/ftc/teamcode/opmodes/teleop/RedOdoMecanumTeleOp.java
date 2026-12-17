@@ -87,6 +87,10 @@ public class RedOdoMecanumTeleOp extends OpMode {
         double y = -gamepad1.left_stick_y;
         double rx = gamepad1.right_stick_x;
         follower.update();
+        if (gamepad1.circle) {
+            repose = new Pose(6.5, 135.25, 0);
+            follower.setPose(repose);
+        }
 
         Pose currentPose = follower.pose();
 
@@ -129,10 +133,7 @@ public class RedOdoMecanumTeleOp extends OpMode {
         if (gamepad1.left_trigger > 0.1) {
             outtake_motor.outtake_close();
             Pose pose = follower.pose();
-        if (gamepad1.circle) {
-            repose = new Pose(6.5,135.25,0);
-            currentPose = repose;
-        }
+
 
 
 //            double targetY = pose.y() > 70 ? 86 : 56;

@@ -10,6 +10,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -92,6 +93,29 @@ public class M2TwoShootPark extends LinearOpMode {
 
         );
     }
+    public Command timedintakeflower1() {
+        return deadline(
+                waitMs(3500),
+                instant(() -> hood_servo.hoodServo_down()),
+                instant(() -> pollen_servo.pollenServo_down()),
+                instant(() -> intake_motor.intake_intake()),
+                follow(follower, path3()),
+                waitMs(1500),
+                instant(() -> intake_motor.intake_stop()),
+                follow(follower, path4()),
+                follow(follower, path5())
+        );
+    }
+    public Command timedintakeflower2() {
+        return deadline(
+                waitMs(3500),
+                instant(() -> intake_motor.intake_intake()),
+                instant(() -> pollen_servo.pollenServo_down()),
+                follow(follower, path6()),
+                waitMs(3000),
+                instant(() -> intake_motor.intake_stop())
+        );
+    }
     public Command intakeflower2() {
         return sequential(
                 instant(() -> intake_motor.intake_intake()),
@@ -114,19 +138,14 @@ public class M2TwoShootPark extends LinearOpMode {
                 instant(() -> hood_servo.hoodServo_down()),
                 follow(follower, path2()),
                 intakeflower1(),
-                follow(follower, path3()),
-                follow(follower, path4()),
-                follow(follower, path5()),
+//                follow(follower, path3()),
+//                follow(follower, path4()),
+//                follow(follower, path5()),
                 follow(follower, path6()),
                 shootfar(),
                 follow(follower, path7()),
-
-                follow(follower, path8())
-//
-//                follow(follower, path9()),
-//                follow(follower, path10()),
-//                follow(follower, path11()),
-//                follow(follower, path12())
+                follow(follower, path8()),
+                instant(() -> intake_motor.intake_stop())
         );
     }
 
@@ -183,9 +202,7 @@ public class M2TwoShootPark extends LinearOpMode {
     }
 
 
-    public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
-    }
+    public Path path1() {return Paths.line(start, path1).linear(start, path1);}
 
     public Path path2() {
         return Paths.line(point2Start, point2).linear(point2Start, point2);
