@@ -36,6 +36,11 @@ public class RedOdoMecanumTeleOp extends OpMode {
     private Follower follower;
     boolean pservoup = false;
     Pose repose;
+    Pose redhive1 = new Pose(57.75,55.75,0);
+    Pose redhive2 = new Pose(57.75,91.75,0);
+    Pose bluehive1 = new Pose(84.75,54.75,0);
+    Pose bluehive2 = new Pose(84.75,84.75,0);
+
     boolean hoodservoup = false;
     @Override
     public void init() {
@@ -88,7 +93,7 @@ public class RedOdoMecanumTeleOp extends OpMode {
         double rx = gamepad1.right_stick_x;
         follower.update();
         if (gamepad1.circle) {
-            repose = new Pose(6.5, 135.25, 0);
+            repose = new Pose(135.25, 6.5, 0);
             follower.setPose(repose);
         }
 
